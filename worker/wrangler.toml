@@ -1,0 +1,12 @@
+# Solo per chi preferisce il terminale (npx wrangler deploy). Dal pannello Cloudflare questo file non serve.
+# I dati personali (ALLOWED_CHAT_ID, GITHUB_REPO) vanno come SECRET, non qui: il repository è pubblico.
+name = "social-bot"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "INSERISCI_ID_KV"
+
+[triggers]
+crons = ["*/5 * * * *"]
