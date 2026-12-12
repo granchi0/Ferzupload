@@ -179,7 +179,8 @@ def handle_check(p: dict) -> None:
     import requests
     rows = []
     try:
-        ai._client().models.list()
+        client = ai._client()  # tenuto in variabile: altrimenti la connessione si chiude prima di leggere l'elenco
+        list(client.models.list())
         rows.append((OK, f"Gemini: chiave valida, modello in uso {ai.models()[0]}"))
     except Exception as e:
         rows.append((FAIL, f"Gemini: {str(e)[:140]} → controlla GEMINI_API_KEY"))
