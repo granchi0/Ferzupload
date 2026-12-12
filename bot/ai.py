@@ -18,8 +18,9 @@ _cache: list[str] = []
 def discover() -> list[str]:
     """Flash stabili (niente lite/preview/tts...) ordinati dal più nuovo; il primo disponibile viene usato."""
     found = []
+    client = _client()  # va tenuto in una variabile: se viene scartato, la libreria chiude la connessione a metà elenco
     try:
-        for m in _client().models.list():
+        for m in client.models.list():
             n = (m.name or "").removeprefix("models/")
             mt = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash", n)
             acts = getattr(m, "supported_actions", None) or []
