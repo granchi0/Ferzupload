@@ -1,0 +1,7 @@
+.setup_state.json
+client_secret*.json
+node_modules/
+__pycache__/
+*.pyc
+.wrangler/
+.dev.vars
