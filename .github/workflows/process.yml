@@ -7,15 +7,26 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: python -m bot.main
-        env:
+steps:
+  - uses: actions/checkout@v4
+
+  - uses: actions/setup-python@v5
+    with:
+      python-version: "3.12"
+      cache: pip
+
+  # Installazione FFmpeg e FFprobe
+  - name: Install FFmpeg
+    run: |
+      sudo apt-get update
+      sudo apt-get install -y ffmpeg
+      ffmpeg -version
+      ffprobe -version
+
+  - run: pip install -r requirements.txt
+
+  - run: python -m bot.main
+    env:
           EVENT_TYPE: ${{ github.event.action }}
           PAYLOAD: ${{ toJson(github.event.client_payload) }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
